@@ -132,8 +132,8 @@ python benchmark.py --variant full --num-classes 15 --exemplars-per-class 4 --wa
 
 Two separate profiling protocols are recorded (pre-caching the five static SCRM reference-edge tensors adds `154.63 MiB` with bit-identical outputs in both):
 
-1. **Manuscript Table 11 (cross-method checkpoint profiler, trained checkpoints)**: Full StructRef-AD (`8.39M` trainable parameters) improves from **45.19 FPS** (`21.86 ms` median, `1,384.85 MiB` peak VRAM) uncached to **76.40 FPS** (`12.88 ms` median, `1,539.26 MiB` ≈ `1.50 GiB` peak VRAM) cached, compared with `104.05 FPS` (`9.54 ms`, `891.86 MiB`) for `SimpleNet (same-code)` (`3.84M`) and `90.81 FPS` (`10.97 ms`, `1,365.41 MiB`) for `SEB (R=4)` (`8.27M`).
-2. **Standalone `benchmark.py` command above (synthetic random tensors & bank)**: Full StructRef-AD improves from **45.23 FPS** (`22.09 ms` median) uncached to **78.29 FPS** (`12.80 ms` median, `12.92 ms` P95, `1,538.98 MiB` peak VRAM) cached, compared with `106.08 FPS` (`9.35 ms`, `890.48 MiB`) for `SimpleNet (same-code)` and `92.69 FPS` (`10.80 ms`, `1,365.35 MiB`) for `SEB`.
+1. **Manuscript Table 11 (cross-method checkpoint profiler, trained checkpoints)**: Full StructRef-AD (`8.39M` trainable parameters) improves from **45.19 FPS** (`21.86 ms` median, `1,384.85 MiB` peak VRAM) uncached to **76.40 FPS** (`12.88 ms` median, `1,539.26 MiB` ≈ `1.50 GiB` peak VRAM) cached, compared with `90.81 FPS` (`10.97 ms`, `1,365.41 MiB`) for `SEB (R=4)` (`8.27M`) and `128–631 MiB` across the five profiled competing baselines (`PBAS`, `CRAS`, `DualAD`, `UniAS`, `Wave-MambaAD`).
+2. **Standalone `benchmark.py` command above (synthetic random tensors & bank)**: Full StructRef-AD improves from **45.23 FPS** (`22.09 ms` median) uncached to **78.29 FPS** (`12.80 ms` median, `12.92 ms` P95, `1,538.98 MiB` peak VRAM) cached, compared with `106.08 FPS` (`9.35 ms`, `890.48 MiB`) for `--variant simplenet` and `92.69 FPS` (`10.80 ms`, `1,365.35 MiB`) for `--variant seb`.
 
 ## Acknowledgment
 
