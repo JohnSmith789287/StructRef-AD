@@ -1,6 +1,6 @@
-# StructRef-AD: Multi-Pose Reference Matching and Gated Scoring for Industrial Visual Inspection
+# StructRef-AD: Structure-Aware Exemplar Matching for Unified Multi-Class Industrial Anomaly Detection
 
-Official PyTorch implementation of **"Multi-pose reference matching and gated scoring for industrial visual inspection"**.
+Official PyTorch implementation of **"Structure-aware exemplar matching for unified multi-class industrial anomaly detection"**.
 
 ## Overview
 
@@ -16,8 +16,8 @@ Official PyTorch implementation of **"Multi-pose reference matching and gated sc
 .
 ├── configs/
 │   ├── mvtec.json          # MVTec AD (15 classes, 100 epochs, BS 32, R=4, E=2; main Tables 2-4)
-│   ├── visa_ep10.json      # VisA (12 classes, 10 epochs, BS 32, R=4, E=2; main Tables 5-6)
-│   ├── visa.json           # VisA (12 classes, 20 epochs, BS 32, R=4, E=2; 20-epoch check & Fig. 6 overlays)
+│   ├── visa_ep10.json      # VisA (12 classes, 10 epochs, BS 32, R=4, E=2; main Tables 5-6 & Fig. 6)
+│   ├── visa.json           # VisA (12 classes, 20 epochs, BS 32, R=4, E=2; 20-epoch budget check)
 │   └── mpdd.json           # MPDD (6 classes, 100 epochs, BS 32, R=4, E=2; main Tables 7-8)
 ├── structref_ad/
 │   ├── __init__.py
@@ -72,11 +72,11 @@ Train the full StructRef-AD model in FP32 (`seed=0`, TF32 disabled, fixed final 
 # MVTec AD (15 classes, 100 epochs; main Tables 2-4)
 python train.py --config configs/mvtec.json --data-root /path/to/mvtec --output-dir runs/mvtec_full --cache-features
 
-# VisA (12 classes, 10 epochs; main Tables 5-6, aligned with 10-epoch discriminative baselines)
-python train.py --config configs/visa_ep10.json --data-root /path/to/visa --output-dir runs/visa_ep10_full --cache-features
+# VisA (12 classes, 10 epochs; main Tables 5-6 & Fig. 6, aligned with 10-epoch discriminative baselines)
+python train.py --config configs/visa_ep10.json --data-root /path/to/visa --output-dir runs/visa_ep10_full
 
-# VisA (12 classes, 20 epochs; archived 20-epoch check & Fig. 6 qualitative overlays)
-python train.py --config configs/visa.json --data-root /path/to/visa --output-dir runs/visa_ep20_full --cache-features
+# VisA (12 classes, 20 epochs; additional 20-epoch budget check)
+python train.py --config configs/visa.json --data-root /path/to/visa --output-dir runs/visa_ep20_full
 
 # MPDD (6 classes, 100 epochs; main Tables 7-8)
 python train.py --config configs/mpdd.json --data-root /path/to/mpdd --output-dir runs/mpdd_full --cache-features
@@ -124,9 +124,9 @@ python benchmark.py --variant full --num-classes 15 --exemplars-per-class 4 --wa
 | Benchmark & Role | Config | Epochs / BS | Routing | I-AUROC | I-AP | P-AUROC | P-AP | AUPRO |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | MVTec AD (15 classes, Tables 2–4) | `configs/mvtec.json` | 100 / 32 | 100.00 | 98.42 | 99.50 | 97.79 | 59.64 | 90.18 |
-| **VisA (12 classes, Tables 5–6)** | **`configs/visa_ep10.json`** | **10 / 32** | **100.00** | **92.22** | **94.19** | **97.71** | **38.85** | **83.22** |
+| **VisA (12 classes, Tables 5–6 & Fig. 6)** | **`configs/visa_ep10.json`** | **10 / 32** | **100.00** | **92.22** | **94.19** | **97.71** | **38.85** | **83.22** |
 | MPDD (6 classes, Tables 7–8) | `configs/mpdd.json` | 100 / 32 | 100.00 | 95.37 | 97.16 | 96.87 | 38.22 | 88.02 |
-| VisA (12 classes, 20-epoch check & Fig. 6) | `configs/visa.json` | 20 / 32 | 100.00 | 92.44 | 94.32 | 97.77 | 38.42 | 83.66 |
+| VisA (12 classes, 20-epoch budget check) | `configs/visa.json` | 20 / 32 | 100.00 | 92.44 | 94.32 | 97.77 | 38.42 | 83.66 |
 
 ### Throughput and Memory Benchmarks (NVIDIA RTX 4090 D, BS=1, FP32, TF32 Off, 15 Classes × 4 Exemplars)
 
